@@ -1,4 +1,4 @@
-# flow — working rules for agentic sessions (v1.0, 2026-11-27)
+# flow — working rules for agentic sessions (v1.1, 2026-11-27)
 
 When the user writes **"flow"**, apply this file in full. It applies by default anyway.
 Canonical copy: `~/projects/flow.md`. Repo copies are identical; change the canonical one, then re-copy.
@@ -14,6 +14,10 @@ Canonical copy: `~/projects/flow.md`. Repo copies are identical; change the cano
 - **Check ladder:** local file → API with curl + grep → subagent. Climb only when the rung below cannot answer.
 - Reasoning, ranking and writing stay in the main session. Never read big files whole: `head`, `grep`, targeted reads.
 - Reports short: what was done, what the user must decide, next step.
+
+## 2b. Environment and installs
+- **Pre-flight before planning:** the first tool call checks what the planned work needs (interpreter, venv/package manager, `sudo -n true`, data on disk, network). Missing → switch to the named fallback machine or stop and ask, before spending calls.
+- **Safe installs only:** Python/R packages go in an isolated env (venv, conda env), never system pip. System packages: simulate first (`apt-get -s install --no-install-recommends …`); proceed only with 0 removals and no version change of installed packages; prefer the smallest package set. Never run downloaded installer scripts. `sudo` is the user's: give the exact command.
 
 ## 3. Git
 - The agent always runs `git add` + `git commit` for the files it changed: short message, **never `Co-Authored-By`** or any other attribution line.
